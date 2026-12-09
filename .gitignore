@@ -1,0 +1,33 @@
+# Database files
+data/
+*.mv.db
+*.trace.db
+*.sql
+
+# Build files
+target/
+
+# IntelliJ files
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# macOS and Windows files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Frontend dependencies
+node_modules/
+
+# Generated documentation
+HELP.md

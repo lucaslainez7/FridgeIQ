@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>FridgeIQ | Smart Kitchen</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <span class="brand-icon">❄</span>
+        <h1>FridgeIQ</h1>
+
+        <h1>FridgeIQ</h1>
+
+        <button onclick="logout()" class="logout-btn">
+            Logout
+        </button>
+        <p>Smart Kitchen Management</p>
+    </div>
+
+    <p class="nav-label">WORKSPACE</p>
+
+    <nav>
+        <button class="nav-link active"
+                data-page="dashboard">
+            ◈ Dashboard
+        </button>
+
+        <button class="nav-link"
+                data-page="inventory">
+            ▤ Food Inventory
+        </button>
+
+        <button class="nav-link"
+                data-page="recipes">
+            ♨ Smart Recipes
+        </button>
+
+        <button class="nav-link"
+                data-page="shopping">
+            🛒 Shopping List
+        </button>
+
+        <button class="nav-link"
+                data-page="alerts">
+            ◷ Expiration Alerts
+        </button>
+    </nav>
+
+    <div class="sidebar-footer">
+        <strong>Lucas Lainez</strong>
+        <p>Application Developer</p>
+        <small>FridgeIQ v1.0</small>
+    </div>
+
+</aside>
+
+<main class="workspace">
+
+    <header class="topbar">
+        <div>
+            <small>YOUR SMART KITCHEN</small>
+            <h1 id="pageTitle">Kitchen Dashboard</h1>
+        </div>
+
+        <span id="currentDate"></span>
+    </header>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="page active">
+
+        <div class="hero">
+            <h2>Welcome to FridgeIQ</h2>
+
+            <p>
+                Manage your food. Reduce waste.
+                Eat smarter.
+            </p>
+
+            <button onclick="showPage('inventory')">
+                Manage Inventory
+            </button>
+        </div>
+
+        <div class="stats">
+
+            <div class="stat-card">
+                <span>▤</span>
+                <h3>Total Food Items</h3>
+                <strong id="totalItems">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>◷</span>
+                <h3>Expiring Soon</h3>
+                <strong id="expiringItems">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>⚠</span>
+                <h3>Expired Items</h3>
+                <strong id="expiredItems">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>♨</span>
+                <h3>Recipe Matches</h3>
+                <strong id="recipeCount">0</strong>
+            </div>
+
+        </div>
+
+        <div class="dashboard-grid">
+
+            <section class="panel">
+
+                <h2>Inventory Health</h2>
+
+                <div class="health-chart">
+
+                    <div id="healthRing"
+                         class="health-ring">
+
+                        <div class="ring-center">
+
+                            <strong id="freshPercent">
+                                0%
+                            </strong>
+
+                            <small>Fresh</small>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="legend">
+
+                    <p>
+                        <span class="dot green"></span>
+                        Fresh:
+                        <strong id="freshCount">0</strong>
+                    </p>
+
+                    <p>
+                        <span class="dot orange"></span>
+                        Expiring:
+                        <strong id="soonCount">0</strong>
+                    </p>
+
+                    <p>
+                        <span class="dot red"></span>
+                        Expired:
+                        <strong id="badCount">0</strong>
+                    </p>
+
+                </div>
+
+            </section>
+
+            <section class="panel">
+
+                <h2>Expiration Alerts</h2>
+
+                <div id="dashboardAlerts"></div>
+
+                <button onclick="showPage('alerts')">
+                    View All Alerts
+                </button>
+
+            </section>
+
+        </div>
+
+        <section class="panel">
+
+            <h2>Top Recipe Recommendations</h2>
+
+            <div id="topRecipes"
+                 class="recipe-grid"></div>
+
+        </section>
+
+    </section>
+
+    <!-- INVENTORY PAGE -->
+
+    <section id="inventory" class="page">
+
+        <section class="panel">
+
+            <h2>Add or Edit Food</h2>
+
+            <form id="foodForm">
+
+                <input type="hidden" id="foodId">
+
+                <label>
+                    Food Name
+
+                    <input id="name"
+                           type="text"
+                           placeholder="Example: Chicken"
+                           required>
+                </label>
+
+                <label>
+                    Category
+
+                    <select id="category" required>
+
+                        <option value="">
+                            Select category
+                        </option>
+
+                        <option>Dairy</option>
+                        <option>Meat</option>
+                        <option>Vegetables</option>
+                        <option>Fruit</option>
+                        <option>Grains</option>
+                        <option>Beverages</option>
+                        <option>Other</option>
+
+                    </select>
+                </label>
+
+                <label>
+                    Quantity
+
+                    <input id="quantity"
+                           type="number"
+                           min="1"
+                           required>
+                </label>
+
+                <label>
+                    Expiration Date
+
+                    <input id="expirationDate"
+                           type="date"
+                           required>
+                </label>
+
+                <button type="submit"
+                        id="submitButton">
+                    Add Food
+                </button>
+
+                <button type="button"
+                        class="secondary"
+                        onclick="resetFoodForm()">
+                    Cancel
+                </button>
+
+            </form>
+
+            <p id="message" role="status"></p>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Food Inventory</h2>
+
+            <input type="search"
+                   id="search"
+                   placeholder="Search your inventory...">
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                    <tr>
+                        <th>Food</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Expiration</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+
+                    <tbody id="foodTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </section>
+
+    <!-- RECIPE PAGE -->
+
+    <section id="recipes" class="page">
+
+        <section class="panel">
+
+            <h2>Smart Recipe Recommendations</h2>
+
+            <p>
+                Discover meals using your
+                available ingredients.
+            </p>
+
+            <button onclick="loadRecipes()">
+                Refresh Recommendations
+            </button>
+
+            <div id="recipeContainer"
+                 class="recipe-grid"></div>
+
+        </section>
+
+    </section>
+
+    <!-- SHOPPING PAGE -->
+
+    <section id="shopping" class="page">
+
+        <section class="panel">
+
+            <h2>Smart Shopping List</h2>
+
+            <div class="shopping-stats">
+
+                <span id="shoppingCount">
+                    0 items
+                </span>
+
+                <span id="purchasedCount">
+                    0 purchased
+                </span>
+
+            </div>
+
+            <form id="shoppingForm">
+
+                <input id="shoppingInput"
+                       placeholder="Enter an ingredient"
+                       required>
+
+                <button type="submit">
+                    Add Ingredient
+                </button>
+
+            </form>
+
+            <div id="shoppingContainer"></div>
+
+            <p id="shoppingMessage"
+               role="status"></p>
+
+            <button class="delete-button"
+                    onclick="clearShoppingList()">
+
+                Clear Shopping List
+
+            </button>
+
+        </section>
+
+    </section>
+
+    <!-- EXPIRATION ALERTS -->
+
+    <section id="alerts" class="page">
+
+        <section class="panel">
+
+            <h2>Expiration Alert Center</h2>
+
+            <p>
+                Monitor expired food and ingredients
+                approaching their expiration dates.
+            </p>
+
+            <div id="allAlerts"></div>
+
+        </section>
+
+    </section>
+
+    <footer>
+        FridgeIQ | Developed by Lucas Lainez
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+
