@@ -12,3 +12,5 @@ public class FridgeiqApplication {
 				FridgeiqApplication.class, args);
 	}
 }
+
+
