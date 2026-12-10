@@ -1,3 +1,4 @@
+
 package com.fridgeiq;
 
 import org.springframework.context.annotation.Bean;
@@ -40,15 +41,37 @@ public class SecurityConfig {
             HttpSecurity http) throws Exception {
 
         http
+                .headers(headers -> headers
+                        .contentSecurityPolicy(csp -> csp
+                                .policyDirectives(
+                                        "default-src 'self'; " +
+                                                "script-src 'self'; " +
+                                                "style-src 'self'; " +
+                                                "img-src 'self' data:; " +
+                                                "font-src 'self'; " +
+                                                "connect-src 'self'; " +
+                                                "object-src 'none'; " +
+                                                "frame-ancestors 'none'; " +
+                                                "base-uri 'self'; " +
+                                                "form-action 'self';"
+                                )
+                        )
+                )
+
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
                                 "/register",
                                 "/register.html",
+                                "/login.js",
+                                "/register.js",
+                                "/login.css",
+                                "/register.css",
                                 "/api/csrf",
                                 "/css/**"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
+
                 .formLogin(form -> form
                         .loginPage("/login.html")
                         .loginProcessingUrl("/login")
@@ -56,6 +79,7 @@ public class SecurityConfig {
                         .failureUrl("/login.html?error")
                         .permitAll()
                 )
+
                 .logout(logout -> logout
                         .logoutSuccessUrl("/login.html?logout")
                         .permitAll()
@@ -64,5 +88,3 @@ public class SecurityConfig {
         return http.build();
     }
 }
-
-

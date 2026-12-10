@@ -16,11 +16,10 @@
         <span class="brand-icon">❄</span>
         <h1>FridgeIQ</h1>
 
-        <h1>FridgeIQ</h1>
-
-        <button onclick="logout()" class="logout-btn">
+        <button id="logoutButton" class="logout-btn">
             Logout
         </button>
+
         <p>Smart Kitchen Management</p>
     </div>
 
@@ -84,7 +83,7 @@
                 Eat smarter.
             </p>
 
-            <button onclick="showPage('inventory')">
+            <button id="manageInventoryButton">
                 Manage Inventory
             </button>
         </div>
@@ -170,7 +169,7 @@
 
                 <div id="dashboardAlerts"></div>
 
-                <button onclick="showPage('alerts')">
+                <button id="viewAlertsButton">
                     View All Alerts
                 </button>
 
@@ -254,7 +253,7 @@
 
                 <button type="button"
                         class="secondary"
-                        onclick="resetFoodForm()">
+                        id="cancelFoodButton">
                     Cancel
                 </button>
 
@@ -310,7 +309,7 @@
                 available ingredients.
             </p>
 
-            <button onclick="loadRecipes()">
+            <button id="refreshRecipesButton">
                 Refresh Recommendations
             </button>
 
@@ -359,7 +358,7 @@
                role="status"></p>
 
             <button class="delete-button"
-                    onclick="clearShoppingList()">
+                    id="clearShoppingButton">
 
                 Clear Shopping List
 
@@ -398,5 +397,3 @@
 
 </body>
 </html>
-
-

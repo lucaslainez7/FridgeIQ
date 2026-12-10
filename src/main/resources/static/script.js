@@ -988,3 +988,29 @@ async function logout() {
         alert('Unable to log out. Please try again.');
     }
 }
+
+/* ==========================================
+   CSP-COMPLIANT EVENT LISTENERS
+   ========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    document.getElementById("logoutButton")
+        ?.addEventListener("click", () => logout());
+
+    document.getElementById("manageInventoryButton")
+        ?.addEventListener("click", () => showPage("inventory"));
+
+    document.getElementById("viewAlertsButton")
+        ?.addEventListener("click", () => showPage("alerts"));
+
+    document.getElementById("cancelFoodButton")
+        ?.addEventListener("click", () => resetFoodForm());
+
+    document.getElementById("refreshRecipesButton")
+        ?.addEventListener("click", () => loadRecipes());
+
+    document.getElementById("clearShoppingButton")
+        ?.addEventListener("click", () => clearShoppingList());
+
+});

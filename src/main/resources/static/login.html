@@ -3,77 +3,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
 
   <title>FridgeIQ | Login</title>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
+  <link rel="stylesheet" href="/login.css">
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-    }
-
-    .container {
-      background: #1e293b;
-      padding: 35px;
-      border-radius: 16px;
-      width: 400px;
-      max-width: 95%;
-    }
-
-    h1 {
-      color: #22c55e;
-      text-align: center;
-    }
-
-    .subtitle {
-      color: #94a3b8;
-      text-align: center;
-    }
-
-    input {
-      width: 100%;
-      padding: 13px;
-      margin: 10px 0;
-      border-radius: 8px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: white;
-    }
-
-    button {
-      width: 100%;
-      padding: 13px;
-      background: #22c55e;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: 0.5;
-    }
-
-    a {
-      color: #22c55e;
-    }
-
-    #message {
-      text-align: center;
-    }
-  </style>
 </head>
 
 <body>
@@ -88,7 +25,7 @@
 
   <h2>Welcome Back</h2>
 
-  <p id="message"></p>
+  <p id="message" role="status"></p>
 
   <form action="/login" method="post">
 
@@ -106,59 +43,22 @@
            autocomplete="current-password"
            required>
 
-    <button id="submit" type="submit" disabled>
+    <button id="submit"
+            type="submit"
+            disabled>
       Sign In
     </button>
 
   </form>
 
-  <p>Don't have an account?
+  <p>
+    Don't have an account?
     <a href="/register.html">Create Account</a>
   </p>
 
 </div>
 
-<script>
-  const message = document.getElementById('message');
-  const params = new URLSearchParams(window.location.search);
-
-  if (params.has('registered')) {
-    message.style.color = '#22c55e';
-    message.textContent =
-            'Account created successfully!';
-  }
-
-  if (params.has('error')) {
-    message.style.color = '#f87171';
-    message.textContent =
-            'Invalid email or password.';
-  }
-
-  if (params.has('logout')) {
-    message.style.color = '#22c55e';
-    message.textContent =
-            'You have been logged out.';
-  }
-
-  fetch('/api/csrf')
-          .then(response => {
-            if (!response.ok) {
-              throw new Error('CSRF unavailable');
-            }
-            return response.json();
-          })
-          .then(data => {
-            const csrf = document.getElementById('csrf');
-            csrf.name = data.parameterName;
-            csrf.value = data.token;
-            document.getElementById('submit').disabled = false;
-          })
-          .catch(() => {
-            message.style.color = '#f87171';
-            message.textContent =
-                    'Security initialization failed. Refresh the page.';
-          });
-</script>
+<script src="/login.js"></script>
 
 </body>
 </html>

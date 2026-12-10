@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>FridgeIQ | Register</title>
+
+    <link rel="stylesheet" href="/register.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>FridgeIQ</h1>
+
+    <h2>Create your account</h2>
+
+    <p id="error" role="alert"></p>
+
+    <form action="/register" method="post">
+
+        <input type="hidden" id="csrf">
+
+        <input type="text"
+               name="fullName"
+               placeholder="Full Name"
+               autocomplete="name"
+               required>
+
+        <input type="email"
+               name="email"
+               placeholder="Email Address"
+               autocomplete="email"
+               required>
+
+        <input type="password"
+               name="password"
+               placeholder="Password (12+ characters)"
+               minlength="12"
+               autocomplete="new-password"
+               required>
+
+        <button id="submit"
+                type="submit"
+                disabled>
+            Create Account
+        </button>
+
+    </form>
+
+    <p>
+        Already have an account?
+        <a href="/login.html">Sign In</a>
+    </p>
+
+</div>
+
+<script src="/register.js"></script>
+
+</body>
+</html>
