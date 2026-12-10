@@ -212,3 +212,23 @@ Core application features implemented and manually tested.
 
 Future enhancements are planned.
 
+## Application Screenshots
+
+### Login
+![Login](screenshots/login.png)
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Food Inventory Management
+![Inventory](screenshots/inventory.png)
+
+### Smart Recipe Recommendations
+![Recipes](screenshots/recipes.png)
+
+### Smart Shopping List
+![Shopping List](screenshots/shopping-list.png)
+
+### Expiration Alerts
+![Expiration Alerts](screenshots/expiration-alerts.png)
+
