@@ -1,9 +1,7 @@
-
 package com.fridgeiq;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.security.web.csrf.CsrfToken;
 
 @Controller
 public class AuthController {
@@ -19,12 +17,6 @@ public class AuthController {
         return "redirect:/register.html";
     }
 
-    @GetMapping("/csrf")
-    @ResponseBody
-    public CsrfToken csrf(CsrfToken token) {
-        return token;
-    }
-
     @PostMapping("/register")
     public String register(
             @RequestParam String fullName,
@@ -33,6 +25,7 @@ public class AuthController {
 
         if (fullName.isBlank() ||
                 !email.matches("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+
             return "redirect:/register.html?error";
         }
 
@@ -47,4 +40,3 @@ public class AuthController {
         }
     }
 }
-

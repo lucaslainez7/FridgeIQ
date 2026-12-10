@@ -74,7 +74,7 @@ async function request(url, options = {}) {
 
     if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
 
-        const csrfResponse = await fetch("/csrf", {
+        const csrfResponse = await fetch("/api/csrf", {
             credentials: "same-origin"
         });
 
@@ -963,7 +963,7 @@ loadShoppingList();
 
 async function logout() {
     try {
-        const response = await fetch('/csrf');
+        const response = await fetch('/api/csrf');
 
         if (!response.ok) {
             throw new Error('CSRF token unavailable');

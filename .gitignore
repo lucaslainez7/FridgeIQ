@@ -4,7 +4,7 @@ data/
 *.trace.db
 *.sql
 
-# Build files
+# Build files=====
 target/
 
 # IntelliJ files

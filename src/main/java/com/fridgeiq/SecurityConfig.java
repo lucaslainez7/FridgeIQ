@@ -1,5 +1,3 @@
-
-
 package com.fridgeiq;
 
 import org.springframework.context.annotation.Bean;
@@ -10,6 +8,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+
+import java.util.Locale;
 
 @Configuration
 public class SecurityConfig {
@@ -24,7 +24,7 @@ public class SecurityConfig {
             UserRepository userRepository) {
 
         return email -> userRepository
-                .findByEmail(email.trim().toLowerCase(java.util.Locale.ROOT))
+                .findByEmail(email.trim().toLowerCase(Locale.ROOT))
                 .map(user -> org.springframework.security.core.userdetails.User
                         .withUsername(user.getEmail())
                         .password(user.getPassword())
@@ -44,7 +44,7 @@ public class SecurityConfig {
                         .requestMatchers(
                                 "/register",
                                 "/register.html",
-                                "/csrf",
+                                "/api/csrf",
                                 "/css/**"
                         ).permitAll()
                         .anyRequest().authenticated()

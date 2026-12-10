@@ -140,7 +140,7 @@
             'You have been logged out.';
   }
 
-  fetch('/csrf')
+  fetch('/api/csrf')
           .then(response => {
             if (!response.ok) {
               throw new Error('CSRF unavailable');
